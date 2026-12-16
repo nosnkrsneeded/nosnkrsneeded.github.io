@@ -1,4 +1,4 @@
-const CACHE = 'nsn-v5';
+const CACHE = 'nsn-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './images/aj11-magic-ball.jpg', './images/kobe8-shanghai.jpg',
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put('./index.html', copy));
+        if (new URL(req.url).pathname === '/' || new URL(req.url).pathname.endsWith('/index.html')) caches.open(CACHE).then(c => c.put('./index.html', copy));
         return res;
       }).catch(() => caches.match('./index.html'))
     );
